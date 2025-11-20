@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque de Grand-Bassam - Système de gestion</title>
+    <link rel="stylesheet" href="../static/fich.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ✅ PAGE D'ACCUEIL (LANDING) -->
+<div id="page-landing" class="page">
+    <div class="flex items-center justify-center min-h-screen bg-muted">
+        <div class="text-center space-y-6 p-8">
+            <h1 class="text-4xl font-bold text-primary"> Bibliothèque de Grand-Bassam</h1>
+            <p class="text-lg text-muted-foreground max-w-md mx-auto">
+                Système moderne de gestion de bibliothèque pour gérer vos livres, 
+                emprunts et utilisateurs en toute simplicité.
+            </p>
+            <a href="#/login" class="btn btn-primary inline-block px-8 py-3 text-lg">
+                Accéder au système →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ PAGE DE CONNEXION -->
+<div id="page-login" class="page hidden">
+    <div class="flex items-center justify-center min-h-screen bg-muted">
+        <div class="bg-card p-8 rounded-lg shadow-lg border border-border max-w-md w-full">
+            <h2 class="text-2xl font-semibold mb-6 text-center">Connexion</h2>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="login-email" class="block text-sm font-medium mb-2">Email</label>
+                    <input 
+                        id="login-email" 
+                        type="email" 
+                        placeholder="admin@bibliotheque.com" 
+                        required 
+                        class="input w-full"
+                        autocomplete="email"
+                    >
+                </div>
+                <div>
+                    <label for="login-password" class="block text-sm font-medium mb-2">Mot de passe</label>
+                    <input 
+                        id="login-password" 
+                        type="password" 
+                        placeholder="••••••••" 
+                        required 
+                        class="input w-full"
+                        autocomplete="current-password"
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary w-full">
+                    Se connecter
+                </button>
+            </form>
+            <p class="text-xs text-muted-foreground text-center mt-4">
+                 Pour la démo, utilisez n'importe quel email/mot de passe
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ DASHBOARD (LAYOUT UNIQUEMENT - CONTENU DYNAMIQUE) -->
+<div id="page-dashboard" class="page hidden">
+    <div class="flex min-h-screen bg-muted">
+
+        <!-- ✅ SIDEBAR -->
+        <aside class="w-64 bg-card border-r border-border flex flex-col">
+            <!-- Header de la sidebar -->
+            <div class="p-6 border-b border-border">
+                <h2 class="font-semibold text-lg">Bibliothèque GB</h2>
+                <p id="user-name" class="text-sm text-muted-foreground mt-1">Chargement...</p>
+            </div>
+            
+            <!-- Navigation (sera remplie dynamiquement par router.js) -->
+            <nav id="sidebar-nav" class="p-4 space-y-2 flex-1">
+                <!-- Les liens seront générés dynamiquement -->
+            </nav>
+            
+            <!-- Bouton de déconnexion (fixé en bas) -->
+            <div class="p-4 border-t border-border">
+                <button id="logout-btn" class="btn btn-secondary w-full">
+                     Se déconnecter
+                </button>
+            </div>
+        </aside>
+
+        <!-- ✅ CONTENU PRINCIPAL -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="h-16 border-b border-border bg-card px-6 flex items-center justify-between">
+                <h1 id="dashboard-title" class="text-xl font-semibold">Tableau de bord</h1>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-muted-foreground" id="current-date"></span>
+                </div>
+            </header>
+
+            <!-- ✅ ZONE DE CONTENU DYNAMIQUE -->
+            <!-- Tout le contenu sera injecté ici par router.js -->
+            <main id="dashboard-content" class="p-6 flex-1 overflow-auto">
+                <p class="text-muted-foreground">Chargement...</p>
+            </main>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ MODALE (POPUP) -->
+<div id="modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center p-4 z-50">
+    <div id="modal-content" class="bg-card border border-border rounded-lg max-w-2xl w-full max-h-[90vh] overflow-auto">
+        <!-- Le contenu sera injecté dynamiquement -->
+    </div>
+</div>
+
+<!-- ✅ CONTAINER POUR LES TOASTS (NOTIFICATIONS) -->
+<div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2">
+    <!-- Les toasts seront ajoutés dynamiquement -->
+</div>
+
+<!-- ✅ CHARGER LE JAVASCRIPT -->
+<script type="module" src="../static/js/main.js"></script>
+
+<!-- ✅ Script pour afficher la date courante -->
+<script>
+    // Afficher la date du jour dans le header
+    function updateDate() {
+        const dateElement = document.getElementById('current-date');
+        if (dateElement) {
+            const today = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            dateElement.textContent = today.toLocaleDateString('fr-FR', options);
+        }
+    }
+    
+    // Mettre à jour toutes les secondes
+    setInterval(updateDate, 1000);
+    updateDate();
+</script>
+
+</body>
+</html>
